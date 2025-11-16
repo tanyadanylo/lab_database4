@@ -1,0 +1,10 @@
+# Віртуальне середовище Python
+venv/
+
+# Кеш Python
+__pycache__/
+*.pyc
+
+# Папки IDE (про всяк випадок)
+.vscode/
+.idea/
