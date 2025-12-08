@@ -71,3 +71,31 @@ def get_genres_by_artist(artist_id):
     json_response = [genre.to_dict() for genre in genres_dto_list]
 
     return jsonify(json_response), 200
+
+def create_genre_procedure():
+    try:
+        data = request.get_json()
+        name = data.get('name')
+        description = data.get('description')
+        
+        if not name:
+            return jsonify({"error": "Name is required"}), 400
+            
+        success = genre_service.create_genre_proc(name, description)
+        
+        if success:
+            return jsonify({"message": "Genre created via Procedure"}), 201
+        else:
+            return jsonify({"error": "Failed to create genre"}), 500
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+def create_batch_genres():
+    try:
+        success = genre_service.create_noname_genres()
+        if success:
+            return jsonify({"message": "10 Noname genres created successfully"}), 201
+        else:
+            return jsonify({"error": "Failed to create batch"}), 500
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500

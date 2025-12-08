@@ -22,3 +22,11 @@ def update_user(user_id):
 @user_bp.route('/<int:user_id>', methods=['DELETE'])
 def delete_user(user_id):
     return user_controller.delete_user(user_id)
+
+@user_bp.route('/stats', methods=['GET'])
+def get_stats():
+    return user_controller.get_stats()
+
+@user_bp.route('/split_cursor', methods=['POST'])
+def split_users():
+    return user_controller.split_users()

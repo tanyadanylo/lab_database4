@@ -61,3 +61,9 @@ class GenreService:
         if genres_domain:
             return [self._map_to_dto(genre) for genre in genres_domain]
         return [] 
+   
+    def create_genre_proc(self, name, description):
+        return self.genre_dao.create_via_procedure(name, description)
+    
+    def create_noname_genres(self):
+        return self.genre_dao.create_batch_nonames()

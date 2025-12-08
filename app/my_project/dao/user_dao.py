@@ -125,3 +125,61 @@ class UserDAO:
         cursor.close()
         conn.close()
         return rows_affected > 0
+    
+    def get_stats(self):
+        """
+        Викликає процедуру get_user_stats_proc.
+        """
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+        
+        try:
+            cursor.callproc('get_user_stats_proc')
+            
+            # Отримуємо результати
+            results = []
+            for result in cursor.stored_results():
+                results = result.fetchall()
+            
+            cursor.close()
+            conn.close()
+            
+            # Повертаємо перший рядок (наприклад: {'average_age': 25.50})
+            if results:
+                return results[0]
+            return {"average_age": 0.00}
+            
+        except Exception as e:
+            print(f"Error calling procedure: {e}")
+            cursor.close()
+            conn.close()
+            return None
+        
+
+    def split_users_with_cursor(self):
+        """
+        Викликає процедуру з курсором, яка розбиває юзерів на 2 таблиці.
+        """
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+        
+        try:
+            cursor.callproc('split_users_randomly')
+            
+            results = []
+            for result in cursor.stored_results():
+                results = result.fetchall()
+            
+            conn.commit() # Важливо для створення таблиць
+            cursor.close()
+            conn.close()
+            
+            if results:
+                return results[0] 
+            return None
+            
+        except Exception as e:
+            print(f"Error calling cursor procedure: {e}")
+            cursor.close()
+            conn.close()
+            return None

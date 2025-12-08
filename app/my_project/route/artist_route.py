@@ -27,3 +27,7 @@ def delete_artist(artist_id):
 @artist_bp.route('/<int:artist_id>/genres', methods=['GET'])
 def get_artist_genres(artist_id):
     return genre_controller.get_genres_by_artist(artist_id)
+
+@artist_bp.route('/link_genre', methods=['POST'])
+def link_genre():
+    return artist_controller.link_genre_to_artist()

@@ -7,6 +7,7 @@ from app.my_project.route.genre_route import genre_bp
 from app.my_project.route.artist_route import artist_bp
 from app.my_project.route.album_route import album_bp
 from app.my_project.route.user_route import user_bp
+from app.my_project.route.concert_route import concert_bp 
 app = Flask(__name__)
 CORS(app)
 
@@ -14,6 +15,7 @@ app.register_blueprint(album_bp)
 app.register_blueprint(artist_bp)
 app.register_blueprint(user_bp)
 app.register_blueprint(genre_bp)
+app.register_blueprint(concert_bp)
 
 
 @app.route('/')

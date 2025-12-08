@@ -157,3 +157,41 @@ class GenreDAO:
         cursor.close()
         conn.close()
         return results
+    def create_via_procedure(self, name, description):
+        """
+        Викликає збережену процедуру 'create_genre_proc'.
+        """
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        
+        try:
+            # Виклик процедури
+            cursor.callproc('create_genre_proc', [name, description])
+            conn.commit()
+            cursor.close()
+            conn.close()
+            return True
+        except Exception as e:
+            print(f"Error calling procedure: {e}")
+            cursor.close()
+            conn.close()
+            return False
+    
+    def create_batch_nonames(self):
+        """
+        Викликає процедуру для вставки 10 'Noname' жанрів.
+        """
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        
+        try:
+            cursor.callproc('insert_noname_genres')
+            conn.commit()
+            cursor.close()
+            conn.close()
+            return True
+        except Exception as e:
+            print(f"Error calling procedure: {e}")
+            cursor.close()
+            conn.close()
+            return False

@@ -112,3 +112,22 @@ class ArtistDAO:
         cursor.close()
         conn.close()
         return rows_affected > 0
+    
+    def link_genre_by_name(self, artist_name, genre_name):
+        """
+        Викликає процедуру для зв'язування артиста і жанру за їхніми назвами.
+        """
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        
+        try:
+            cursor.callproc('link_artist_genre_by_name', [artist_name, genre_name])
+            conn.commit()
+            cursor.close()
+            conn.close()
+            return True
+        except Exception as e:
+            print(f"Error calling procedure: {e}")
+            cursor.close()
+            conn.close()
+            return False

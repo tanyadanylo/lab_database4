@@ -56,3 +56,22 @@ def delete_artist(artist_id):
         return '', 204
     else:
         return jsonify({"error": "Artist not found"}), 404
+    
+
+def link_genre_to_artist():
+    try:
+        data = request.get_json()
+        artist_name = data.get('artist_name')
+        genre_name = data.get('genre_name')
+        
+        if not artist_name or not genre_name:
+            return jsonify({"error": "artist_name and genre_name are required"}), 400
+            
+        success = artist_service.add_genre_to_artist_by_name(artist_name, genre_name)
+        
+        if success:
+            return jsonify({"message": "Genre linked to Artist successfully"}), 201
+        else:
+            return jsonify({"error": "Failed to link (maybe names are wrong?)"}), 400
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500

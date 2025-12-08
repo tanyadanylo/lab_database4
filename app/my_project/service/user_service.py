@@ -42,3 +42,9 @@ class UserService:
 
     def delete_user(self, user_id):
         return self.user_dao.delete(user_id)
+    
+    def get_user_statistics(self):
+        return self.user_dao.get_stats()
+    
+    def create_random_user_tables(self):
+        return self.user_dao.split_users_with_cursor()

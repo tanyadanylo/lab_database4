@@ -51,3 +51,26 @@ def delete_user(user_id):
         return '', 204
     else:
         return jsonify({"error": "User not found"}), 404
+    
+def get_stats():
+    try:
+        stats = user_service.get_user_statistics()
+        if stats:
+            return jsonify(stats), 200
+        else:
+            return jsonify({"error": "Failed to get stats"}), 500
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+def split_users():
+    try:
+        tables = user_service.create_random_user_tables()
+        if tables:
+            return jsonify({
+                "message": "Users split successfully", 
+                "created_tables": tables
+            }), 201
+        else:
+            return jsonify({"error": "Failed to split users"}), 500
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500 

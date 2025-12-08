@@ -100,3 +100,6 @@ class ArtistService:
 
     def delete_artist(self, artist_id):
         return self.artist_dao.delete(artist_id)
+    
+    def add_genre_to_artist_by_name(self, artist_name, genre_name):
+        return self.artist_dao.link_genre_by_name(artist_name, genre_name)

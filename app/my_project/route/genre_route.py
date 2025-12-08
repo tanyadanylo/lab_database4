@@ -22,3 +22,11 @@ def update_genre(genre_id):
 @genre_bp.route('/<int:genre_id>', methods=['DELETE'])
 def delete_genre(genre_id):
     return genre_controller.delete_genre(genre_id)
+
+@genre_bp.route('/procedure', methods=['POST'])
+def create_via_proc():
+    return genre_controller.create_genre_procedure()
+
+@genre_bp.route('/batch_insert', methods=['POST'])
+def batch_insert():
+    return genre_controller.create_batch_genres()
